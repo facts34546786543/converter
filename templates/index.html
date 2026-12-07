@@ -2,127 +2,41 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Конвертер температур</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Облачный Калькулятор</title>
     <style>
-        * { box-sizing: border-box; }
-        body {
-            font-family: Arial, sans-serif;
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            min-height: 100vh;
-            margin: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-        }
-        .card {
-            background: #fff;
-            border-radius: 16px;
-            padding: 30px 40px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-            max-width: 420px;
-            width: 100%;
-        }
-        h1 {
-            text-align: center;
-            color: #333;
-            margin-top: 0;
-            font-size: 22px;
-        }
-        label {
-            display: block;
-            margin: 14px 0 6px;
-            color: #555;
-            font-size: 14px;
-        }
-        input, select {
-            width: 100%;
-            padding: 10px;
-            border: 1px solid #ccc;
-            border-radius: 8px;
-            font-size: 15px;
-        }
-        .row {
-            display: flex;
-            gap: 10px;
-        }
-        .row > div { flex: 1; }
-        button {
-            width: 100%;
-            margin-top: 20px;
-            padding: 12px;
-            border: none;
-            border-radius: 8px;
-            background: #667eea;
-            color: #fff;
-            font-size: 16px;
-            cursor: pointer;
-            transition: background 0.2s;
-        }
-        button:hover { background: #5568d3; }
-        .result {
-            margin-top: 20px;
-            padding: 14px;
-            background: #e8f5e9;
-            border-radius: 8px;
-            text-align: center;
-            color: #2e7d32;
-            font-size: 18px;
-            font-weight: bold;
-        }
-        .error {
-            margin-top: 20px;
-            padding: 14px;
-            background: #ffebee;
-            border-radius: 8px;
-            text-align: center;
-            color: #c62828;
-        }
+        body { font-family: Arial, sans-serif; background-color: #f4f4f9; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .calculator { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); text-align: center; width: 300px; }
+        input, select, button { margin: 10px 0; padding: 10px; font-size: 16px; width: 100%; box-sizing: border-box; }
+        button { background-color: #007bff; color: white; border: none; cursor: pointer; border-radius: 5px; font-weight: bold; }
+        button:hover { background-color: #0056b3; }
+        .result { margin-top: 20px; font-size: 20px; font-weight: bold; color: #28a745; }
+        .error { color: #dc3545; }
     </style>
 </head>
 <body>
-    <div class="card">
-        <h1>🌡️ Конвертер температур</h1>
-        <form method="post">
-            <label for="value">Значение</label>
-            <input type="text" id="value" name="value"
-                   value="{{ form_data.value }}"
-                   placeholder="Например: 25" required>
+    <div class="calculator">
+        <h2>Калькулятор</h2>
+        <form action="/calculate" method="POST">
+            <input type="number" step="any" name="num1" placeholder="Первое число" value="{{ form.get('num1', '') }}" required>
 
-            <div class="row">
-                <div>
-                    <label for="from_unit">Из</label>
-                    <select id="from_unit" name="from_unit">
-                        {% for key, name in units.items() %}
-                            <option value="{{ key }}"
-                                {% if form_data.from_unit == key %}selected{% endif %}>
-                                {{ name }}
-                            </option>
-                        {% endfor %}
-                    </select>
-                </div>
-                <div>
-                    <label for="to_unit">В</label>
-                    <select id="to_unit" name="to_unit">
-                        {% for key, name in units.items() %}
-                            <option value="{{ key }}"
-                                {% if form_data.to_unit == key %}selected{% endif %}>
-                                {{ name }}
-                            </option>
-                        {% endfor %}
-                    </select>
-                </div>
-            </div>
+            <select name="operation">
+                {% set op = form.get('operation', '+') %}
+                <option value="+" {% if op == '+' %}selected{% endif %}>Сложение (+)</option>
+                <option value="-" {% if op == '-' %}selected{% endif %}>Вычитание (-)</option>
+                <option value="*" {% if op == '*' %}selected{% endif %}>Умножение (*)</option>
+                <option value="/" {% if op == '/' %}selected{% endif %}>Деление (/)</option>
+            </select>
 
-            <button type="submit">Конвертировать</button>
+            <input type="number" step="any" name="num2" placeholder="Второе число" value="{{ form.get('num2', '') }}" required>
+
+            <button type="submit">Посчитать</button>
         </form>
 
-        {% if result is not none %}
-            <div class="result">Результат: {{ result }}</div>
-        {% endif %}
-
-        {% if error %}
-            <div class="error">{{ error }}</div>
+        {% if result %}
+            <div class="result {% if 'Ошибка' in result %}error{% endif %}">
+                {{ result }}
+            </div>
         {% endif %}
     </div>
 </body>
