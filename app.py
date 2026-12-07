@@ -1,11 +1,6 @@
-"""
-Веб-сервис «Конвертер температур».
-Запуск: python app.py
-Открыть: http://localhost:5000
-"""
+
 from flask import Flask, render_template, request
 
-from converter import convert, UNITS
 
 app = Flask(__name__, template_folder='.')
 
@@ -15,7 +10,7 @@ def index():
     result = None
     error = None
 
-    # Значения формы по умолчанию
+    #значения формы по умолчанию
     form_data = {
         'value': '',
         'from_unit': 'celsius',
@@ -23,7 +18,7 @@ def index():
     }
 
     if request.method == 'POST':
-        # Сохраняем введённые данные, чтобы вернуть их в форму
+        #сохраняю введённые данные, чтобы вернуть их в форму
         form_data = {
             'value': request.form.get('value', ''),
             'from_unit': request.form.get('from_unit', 'celsius'),
