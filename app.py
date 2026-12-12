@@ -12,6 +12,8 @@ def compute(a, b, op):
         return a - b
     if op == "*":
         return a * b
+    if op == "**":
+        return a ** b
     if op == "/":
         if b == 0:
             raise ZeroDivisionError
